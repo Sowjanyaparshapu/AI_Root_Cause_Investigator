@@ -1,0 +1,18 @@
+Incident ID: INC-002
+Title: Checkout failures from payment gateway timeouts
+Component: Checkout service
+
+Error message:
+requests.exceptions.ReadTimeout: Read timed out. (read timeout=2)
+
+Symptoms:
+Some customers could not complete payment.
+
+Root cause:
+The client timeout was shorter than the gateway's response time at peak load.
+
+Resolution:
+Raised the timeout to 10 seconds and added retries using idempotency keys.
+
+Prevention:
+Track gateway latency and alert when it rises.

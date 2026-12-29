@@ -1,0 +1,2 @@
+2026-05-02 12:15:07 ERROR checkout requests.exceptions.ReadTimeout: Read timed out. (read timeout=2)
+2026-05-02 12:15:07 ERROR checkout order 1001 payment status unknown

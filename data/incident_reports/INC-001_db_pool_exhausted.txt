@@ -1,0 +1,18 @@
+Incident ID: INC-001
+Title: Product page slow due to database connection pool exhaustion
+Component: Catalog service (Python, PostgreSQL)
+
+Error message:
+TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out
+
+Symptoms:
+Product pages took over 30 seconds to load during a sale.
+
+Root cause:
+A function opened database sessions and did not close them when an exception occurred.
+
+Resolution:
+Used a context manager so every session is closed. Restarted the service.
+
+Prevention:
+Monitor active connections and review session handling in code reviews.

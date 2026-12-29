@@ -1,0 +1,6 @@
+Debugging API timeouts
+
+1. Note whether it is a connect timeout or a read timeout.
+2. Check the other service's latency and status.
+3. Compare the client timeout with normal response times.
+4. Retry only operations that are safe to repeat.

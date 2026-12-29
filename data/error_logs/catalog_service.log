@@ -1,0 +1,3 @@
+2026-03-14 18:02:11 WARNING catalog db pool usage 15/15
+2026-03-14 18:02:41 ERROR catalog TimeoutError: QueuePool limit of size 5 overflow 10 reached
+2026-03-14 18:02:41 ERROR catalog GET /products/42 returned 500 after 30012 ms

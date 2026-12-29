@@ -1,0 +1,18 @@
+Incident ID: INC-004
+Title: Login crash for new users
+Component: Authentication service
+
+Error message:
+AttributeError: 'NoneType' object has no attribute 'preferences'
+
+Symptoms:
+Newly registered users saw a server error after logging in.
+
+Root cause:
+The code assumed every user had a profile record, but it was created later by a background job.
+
+Resolution:
+Added a missing-profile check and created a default profile at registration.
+
+Prevention:
+Add tests for brand-new accounts.

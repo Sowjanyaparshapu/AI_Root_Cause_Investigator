@@ -1,0 +1,18 @@
+Incident ID: INC-003
+Title: Worker process killed for using too much memory
+Component: Report generation worker
+
+Error message:
+Worker killed: out of memory (exit code 137)
+
+Symptoms:
+Memory grew steadily until the worker restarted every few hours.
+
+Root cause:
+Generated reports were kept in a global cache that had no size limit.
+
+Resolution:
+Replaced the cache with a size-limited LRU cache.
+
+Prevention:
+Alert on steady memory growth.

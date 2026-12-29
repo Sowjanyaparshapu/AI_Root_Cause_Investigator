@@ -1,0 +1,18 @@
+Incident ID: INC-005
+Title: Uploads failing because the disk was full
+Component: File upload service
+
+Error message:
+OSError: [Errno 28] No space left on device
+
+Symptoms:
+All file uploads failed.
+
+Root cause:
+Log files were never rotated and filled the disk.
+
+Resolution:
+Deleted old logs and enabled log rotation.
+
+Prevention:
+Alert when disk usage passes 80 percent.

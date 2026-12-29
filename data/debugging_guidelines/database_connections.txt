@@ -1,0 +1,7 @@
+Debugging database connection errors
+
+1. Check that the database is reachable.
+2. Compare active connections with the pool limit.
+3. Confirm sessions are closed, including on errors.
+4. Look for slow queries holding connections.
+5. Increase pool size only after finding why connections are held.
