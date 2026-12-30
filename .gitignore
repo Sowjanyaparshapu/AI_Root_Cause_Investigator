@@ -3,3 +3,5 @@ env/
 vector_db/
 outputs/
 __pycache__/
+data/uploads/
+data/resolved/

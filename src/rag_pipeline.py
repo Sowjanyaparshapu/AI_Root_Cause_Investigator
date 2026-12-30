@@ -4,7 +4,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from src.retriever import retrieve
 
 load_dotenv()
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-3.5-flash-lite"
 
 PROMPT = """You are helping a developer investigate a software failure.
 
@@ -21,8 +21,9 @@ ERROR:
 EVIDENCE:
 {evidence}
 
-Write these sections: Possible causes, Supporting evidence,
-Debugging steps, Limitations."""
+Use simple English that a beginner can understand.
+Write these sections: In simple words (In simple words), Possible causes,
+Supporting evidence, Debugging steps, Limitations."""
 
 
 def generate_rag_report(error, results):
@@ -30,7 +31,7 @@ def generate_rag_report(error, results):
     evidence = "\n\n".join(
         f"[{doc.metadata['source']}]\n{doc.page_content}" for doc, _ in results
     )
-    llm = ChatGoogleGenerativeAI(model=MODEL)
+    llm = ChatGoogleGenerativeAI(model=MODEL, timeout=180, max_retries=3)
     return llm.invoke(PROMPT.format(error=error, evidence=evidence)).text
 
 
